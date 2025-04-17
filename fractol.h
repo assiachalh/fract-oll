@@ -38,5 +38,6 @@ int			close_window(t_data *data);
 void		check_args(int argc, char **argv, t_data *data);
 int			ft_strcmp(char *s1, char *s2);
 double		update_atoi(char *str);
+int get_color(int iterations, int max_iter);
 
 #endif

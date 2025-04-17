@@ -1,5 +1,21 @@
 #include "fractol.h"
 
+int get_color(int iterations, int max_iter)
+{
+    double t;
+    int r, g, b;
+    
+    if (iterations == max_iter)
+        return (0x000000);
+        
+    t = (double)iterations / max_iter;
+    r = (int)(9 * (1 - t) * t * t * t * 255);
+    g = (int)(15 * (1 - t) * (1 - t) * t * t * 255);
+    b = (int)(8.5 * (1 - t) * (1 - t) * (1 - t) * t * 255);
+    
+    return ((r << 16) | (g << 8) | b);
+}
+
 void	draw(t_data *data)
 {
 	int x;
@@ -21,7 +37,7 @@ void	draw(t_data *data)
 				iter = mandelbrot(real, imag, data->max_iter);
 			else
 				iter = julia(real, imag, data);
-			color = iter * 0x00F0F0;
+			color = get_color(iter, data->max_iter);
 			pixel(data, x, y, color);
 			x++;
 		}

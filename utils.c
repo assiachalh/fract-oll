@@ -28,10 +28,7 @@ double	update_atoi(char *str)
 	{
 		i++;
 		while (str[i] >= '0' && str[i] <= '9')
-		{
-			res += (str[i++] - '0') * decimal;
-			decimal *= 0.1;
-		}
+			res += (str[i++] - '0') * decimal, decimal /= 10;
 	}
 	return (res * sign);
 }
